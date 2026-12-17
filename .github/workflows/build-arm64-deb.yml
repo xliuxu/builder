@@ -1,0 +1,30 @@
+name: Build ARM64 Home Assistant bundle
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'Dockerfile'
+      - 'build-bundle.sh'
+      - '.github/workflows/build-arm64-deb.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Standard Linux ARM64 runner; public repositories can use it without charge.
+    runs-on: ubuntu-24.04-arm
+    env:
+      HA_VERSION: '2026.12.2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Debian package
+        run: ./build-bundle.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: homeassistant-bundle-${{ env.HA_VERSION }}-arm64
+          path: out/debs/homeassistant-bundle_*.deb
+          if-no-files-found: error
+          retention-days: 30
