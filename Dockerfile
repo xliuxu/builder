@@ -18,7 +18,7 @@ ENV PATH="/root/.local/bin:$PATH"
 RUN uv python install "${PYTHON_VERSION}" && \
     uv venv --python "${PYTHON_VERSION}" /opt/ha/venv && \
     uv pip install --python /opt/ha/venv/bin/python --only-binary=:all: \
-      --no-binary-package pyric "homeassistant==${HA_VERSION}" && \
+      --no-binary pyric "homeassistant==${HA_VERSION}" && \
     /opt/ha/venv/bin/python -m compileall -q /opt/ha/venv && \
     rm -rf /root/.cache /root/.local/bin/uv /root/.local/bin/uvx
 
