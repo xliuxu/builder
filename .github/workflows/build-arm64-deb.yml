@@ -18,13 +18,14 @@ jobs:
     runs-on: ubuntu-24.04-arm
     env:
       HA_VERSION: '2026.12.2'
+      HA_LANGUAGES: 'en,zh_CN'
     steps:
       - uses: actions/checkout@v4
       - name: Build Debian package
         run: ./build-bundle.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: homeassistant-bundle-${{ env.HA_VERSION }}-arm64
+          name: homeassistant-bundle-${{ env.HA_VERSION }}-arm64-en-zh-cn
           path: out/debs/homeassistant-bundle_*.deb
           if-no-files-found: error
           retention-days: 30

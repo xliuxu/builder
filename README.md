@@ -16,13 +16,14 @@ Requirements: Docker with Buildx, `dpkg-deb`, and an ARM64-capable build host or
 ./build-bundle.sh
 ```
 
-The package appears under `out/debs/`. Override build inputs with `HA_VERSION`, `HA_ARCH`, and `HA_SUITE` environment variables.
+The package appears under `out/debs/`. Override build inputs with `HA_VERSION`, `HA_ARCH`, `HA_SUITE`, and `HA_LANGUAGES` environment variables. `HA_LANGUAGES` defaults to `all`; for example, `HA_LANGUAGES=en,zh_CN ./build-bundle.sh` retains English and Simplified Chinese integration translations (`zh_CN` maps to Home Assistant's `zh-Hans` files).
 
 ## Package behavior
 
 - Owns `/opt/ha/python`, `/opt/ha/venv`, and its systemd service.
 - Keeps `/var/lib/homeassistant` out of the package file list so config and `.storage` survive package upgrades and removal.
 - Builds wheels where available and builds `pyric` from source because it has no usable ARM64 wheel.
+- Supports build-time locale selection; missing integration strings fall back to English in Home Assistant.
 - Does not run `dh_python3`, `dh_shlibdeps`, or mutate the host system.
 
 The version, Python version, uv version, runtime library dependencies, and service policy are declared in `Dockerfile`. Review dependency SONAMEs when changing `HA_SUITE`.
